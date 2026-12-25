@@ -1,19 +1,35 @@
-import json
-import pickle
+from pathlib import Path
+import urllib.request
+import joblib
 import pandas as pd
+import json
 import streamlit as st
 
 st.set_page_config(
     page_title="Bengaluru House Price Predictor", page_icon="🏠"
 )
+
+MODEL_PATH = Path("house_model.pkl")
+MODEL_URL = (
+    "https://github.com/IndrakeshKumarGoyal/"
+    "bengaluru-house-price-predictor/releases/download/v1.0/house_model.pkl"
+)
+
+@st.cache_resource
+
+def load_model():
+    if not MODEL_PATH.exists():
+        with st.spinner("Downloading model from v1.0 release..."):
+            urllib.request.urlretrieve(MODEL_URL, MODEL_PATH)
+    return joblib.load(MODEL_PATH)
+
+model = load_model()
+
+
 st.title("🏠 Bengaluru House Price Predictor")
 st.caption(
     "Baseline Random Forest model (R²: 0.628, MAE: 29.21 Lakhs on test split)"
 )
-
-with open("house_model.pkl", "rb") as f:
-  model = pickle.load(f)
-
 with open("locations.json", "r") as f:
   locations = json.load(f)
 
