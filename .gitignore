@@ -1,4 +1,7 @@
 __pycache__/
 *.pyc
 .venv/
-house_model.pkl
+venv/
+.env
+app.py
+comand.txt
